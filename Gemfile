@@ -41,7 +41,8 @@ gem 'anystyle', '~> 1.4.1'
 gem 'aws-sdk-s3', '~> 1.142.0'
 
 # parse + build bagit-compliant files
-gem 'bagit', '~> 0.6.0'
+# lock at 0.6.1, highest bulkrax will take
+gem 'bagit', '0.6.1'
 
 # blacklight plugins for enhanced searching
 gem 'blacklight_advanced_search', '~> 7.0.0'
