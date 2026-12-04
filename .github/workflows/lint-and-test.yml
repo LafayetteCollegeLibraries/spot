@@ -22,7 +22,7 @@ jobs:
     name: "Test (Valkyrie enabled: ${{ matrix.hyrax_valkyrie_enabled }})"
     runs-on: ubuntu-latest
     container:
-      image: ruby:3.2.9-slim-bookworm
+      image: ruby:3.4.13-slim-bookworm
       volumes:
         - solr:/tmp/solr
     needs: lint
