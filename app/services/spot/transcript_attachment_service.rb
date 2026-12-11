@@ -12,27 +12,36 @@ module Spot
     end
 
     def attach_transcripts
-      Hyrax.logger.warn("Transcript Job Start")
+      # find the fileset of the video (the fileset that triggered this job)
       file_set = Hyrax.query_service.find_by(id: @file_set_id)
-      Hyrax.logger.warn("File Set ID: " + file_set.id.to_s)
+
+      # find parent work
       parent = Hyrax.query_service.find_parents(resource: file_set)
-      Hyrax.logger.warn("Parent: " + parent.to_s)
+
+      # if there's no parent work, something has gone wrong
       return if parent.blank?
       parent = parent[0]
+
+      # find any eligible filesets to be transtripts
       transcripts = available_transcripts(parent: parent)
-      Hyrax.logger.warn("Transcripts: " + transcripts.to_s)
+
+      # we can abort the job if no such fileset exists
       return if transcripts.blank?
+
       transcript_ids = []
       for t in transcripts do
         transcript_ids.push(t.id)
       end
-      Hyrax.logger.warn("Transcript IDs: " + transcript_ids.to_s)
+
+      # save to both solr and the persister
       file_set.transcript_ids = transcript_ids
       Hyrax.persister.save(resource: file_set)
       Hyrax.index_adapter.save(resource: file_set)
-      Hyrax.logger.warn("Transcript Job End")
     end
 
+    # the following helper methods are copied from hyrax's transcript behavior
+    #
+    # @see https://github.com/samvera/hyrax/blob/main/app/forms/concerns/hyrax/transcripts_behavior.rb
     def available_transcripts(parent:)
          member_ids = Hyrax.custom_queries.find_child_file_set_ids(resource: parent)
          Hyrax::SolrQueryService.new
