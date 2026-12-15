@@ -1,17 +1,19 @@
 # frozen_string_literal: true
 module Spot
   module Derivatives
-    # Checks the 'premade_derivatives' property on the associated work. If the property is empty,
-    # generates derivatives (mp3 for audio) and sends them to an s3 bucket. If
-    # the 'premade_derivatives' field is not empty, then moves the associated derivative to the
-    # correct bucket with a new name.
+    # Valkyrie derivative service for both audio and video mime types. creates derivatives
+    # with Hydra and then uploads them to s3 through the valkyrie storage adapter. Generation
+    # only occurs if the AWS_AV_ASSET_BUCKET environment variable is defined and the bucket
+    # exists.
     #
-    # Derivatives are either generated locally and then posted to the s3 bucet defined by
-    # the AWS_AUDIO_VISUAL_BUCKET environment variable, or they exist already and are moved from
-    # the AWS_BULKRAX_IMPORTS_BUCKET to the AWS_AUDIO_VISUAL_BUCKET. Local copies are deleted afterwards.
+    # These derivatives are created for an FileSets that include Audio or Video mime_types
+    # in Valkyrie only.
     #
-    # These derivatives are created for an FileSets that include Audio or Video mime_types.
-    #
+    # @todo could do some tweaking to get the video derivatives to both be mp4s. I was
+    # looking into this a while ago and I believe we would have to do some tinkering with
+    # the DerivativePath service and possibly the downloads controller? This was a while ago, though.
+    # @see https://github.com/samvera/hyrax/blob/30f557d4586f0d5a00376b8fd799759f10ea1764/app/services/hyrax/derivative_path.rb
+    # @todo premade derivatives are not at all accounted for in this workflow.
     # @see https://www.loc.gov/preservation/digital/formats/fdd/fdd000237.shtml
     class AvValkyrieDerivativeService < BaseDerivativeService
       class_attribute :service_file_use, default: Hyrax::FileMetadata::Use::SERVICE_FILE
@@ -41,7 +43,7 @@ module Spot
         end
       end
 
-      # only run service if bucket is defined and file includes audio mime types
+      # only run service if bucket is defined and file includes audio mime types (and are using valkyrie)
       def valid?
         (audio_mime_types.include?(mime_type) || video_mime_types.include?(mime_type)) && Hyrax.config.use_valkyrie?
       end
