@@ -9,7 +9,7 @@ module AudioVisualHelper
   #       with 'localhost' for links to resolve. In production, 'AWS_ENDPOINT_URL's hostname is valid.
   def s3_url(key)
     client = Aws::S3::Client.new
-    #does the object exist on AWS?
+    # does the object exist on AWS?
     begin
       client.head_object(key: key, bucket: ENV['AWS_AV_ASSET_BUCKET'])
     rescue Aws::S3::Errors::NotFound
