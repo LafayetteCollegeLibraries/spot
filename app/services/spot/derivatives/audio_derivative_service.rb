@@ -10,7 +10,7 @@ module Spot
     # the AWS_AUDIO_VISUAL_BUCKET environment variable, or they exist already and are moved from
     # the AWS_BULKRAX_IMPORTS_BUCKET to the AWS_AUDIO_VISUAL_BUCKET. Local copies are deleted afterwards.
     #
-    # These derivatives are created for an FileSets that include Audio or Video mime_types.
+    # These derivatives are created for an FileSets that include Audio mime_types.
     #
     # @see https://www.loc.gov/preservation/digital/formats/fdd/fdd000237.shtml
     class AudioDerivativeService < AudioVisualBaseDerivativeService

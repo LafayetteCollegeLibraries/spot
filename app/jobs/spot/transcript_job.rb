@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 module Spot
   # Tiny job wrapper that calls our TranscriptDownloadService
-  # to do the heavy-lifting.
+  # to do the heavy-lifting. Queued when a transcript is detected for a video
+  # in the derivatives phase.
   class TranscriptJob < ApplicationJob
     # @option [FileSet] file_set
     # @option [String] transcript_Name
