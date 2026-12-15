@@ -2,6 +2,8 @@
 module Spot
   # An updated FileSetIndexer that does not index full-text content
   # (which has been moved to {PublicationIndexer})
+  #
+  # transcript name and stored derivatives can be retired post valkyrization
   class FileSetIndexer < Hyrax::FileSetIndexer
     def generate_solr_document
       super.reject { |k, _v| k == 'all_text_timv' }.tap do |solr_document|

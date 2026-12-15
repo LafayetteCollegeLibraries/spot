@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 module Spot
-  # Convenience service to attach a transcript file to a file_set
+  # Convenience service to attach a transcript file to a file_set. called as part of the transcript
+  # download and attachemnt process from the TranscriptDownloadService.
   #
   # @usage
   #   Spot::FileSetTranscriptAttachmentService.attach(path: '/path/to/subtitle.vtt', file_set: file_set)

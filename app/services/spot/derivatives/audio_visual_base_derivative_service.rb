@@ -57,6 +57,8 @@ module Spot
         false
       end
 
+      # generates the desired key on s3 for a given derivative file.
+      # video files overwrite suffix to include resolution.
       def premade_derivative_key_with_suffix(filename, suffix: '_derivative')
         file_key = File.basename(filename, '.*')
         project_name = file_key.split('_').first
